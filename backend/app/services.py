@@ -3,7 +3,6 @@ from typing import List,Union
 from .schemas import UserRecord, OrderRecord
 fake = Faker()
 
-
 def generate_user_records(count: int) ->List[UserRecord]:
     """
     The function `generate_user_records` creates a specified number of user records with unique IDs,
