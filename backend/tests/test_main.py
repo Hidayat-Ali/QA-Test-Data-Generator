@@ -61,12 +61,14 @@ def test_generate_order_data_valid_request(client):
 
 
 @pytest.mark.api
-def test_invalid_dataset_type_returns_400(client):
+def test_invalid_dataset_type_returns_422(client):
     payload = {"dataset_type": "unknown", "count": 1}
     resp = client.post("/generate", json=payload)
 
-    assert resp.status_code == 400
+    assert resp.status_code == 422
     body = resp.json()
 
     assert "detail" in body
-    assert "Unsupported dataset type" in body["detail"]
+    assert isinstance(body["detail"], list)
+    assert "user" in body["detail"][0]["msg"]
+    assert "order" in body["detail"][0]["msg"]
